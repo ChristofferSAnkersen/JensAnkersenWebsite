@@ -26,6 +26,12 @@ namespace JensAnkersen.Controllers
             return View(new ControllerName());
         }
 
+        // Shown for unknown URLs; also exported as 404.html for Static Web Apps
+        public IActionResult PageNotFound()
+        {
+            return View(new ControllerName() { ControllerString = "Home" });
+        }
+
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
