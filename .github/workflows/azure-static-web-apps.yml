@@ -40,7 +40,7 @@ jobs:
         run: deploy/export-static.sh "${{ env.OUTPUT_DIR }}"
 
       - name: Upload static site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: static-site
           path: ${{ env.OUTPUT_DIR }}
@@ -55,7 +55,6 @@ jobs:
           action: upload
           app_location: ${{ env.OUTPUT_DIR }}
           skip_app_build: true
-          skip_api_build: true
 
   close-preview:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
