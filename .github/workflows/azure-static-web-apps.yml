@@ -1,0 +1,64 @@
+name: Build and deploy static site to Azure Static Web Apps
+
+# The site is prerendered to plain HTML (deploy/export-static.sh) and uploaded as static files.
+# Date-dependent content (December snowflakes, footer year) is frozen at build time,
+# so the schedule rebuilds the site on 1 December and 1 January.
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    branches:
+      - master
+  schedule:
+    - cron: "5 0 1 12 *"
+    - cron: "5 0 1 1 *"
+  workflow_dispatch:
+
+env:
+  DOTNET_VERSION: 11.0.x
+  OUTPUT_DIR: static-out
+
+jobs:
+  build-and-deploy:
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    env:
+      SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Export static site
+        run: deploy/export-static.sh "${{ env.OUTPUT_DIR }}"
+
+      - name: Deploy to Azure Static Web Apps
+        # Skipped until the deployment token secret has been added to the repository
+        if: env.SWA_TOKEN != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ env.SWA_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: ${{ env.OUTPUT_DIR }}
+          skip_app_build: true
+
+  close-preview:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    env:
+      SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+    steps:
+      - name: Close preview environment
+        if: env.SWA_TOKEN != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ env.SWA_TOKEN }}
+          action: close
