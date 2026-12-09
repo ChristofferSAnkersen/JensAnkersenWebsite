@@ -1,13 +1,130 @@
 {
   "trailingSlash": "never",
   "routes": [
-    { "route": "/lib/*", "headers": { "cache-control": "public, max-age=604800" } },
-    { "route": "/css/*", "headers": { "cache-control": "public, max-age=604800" } },
-    { "route": "/js/*", "headers": { "cache-control": "public, max-age=604800" } },
-    { "route": "/images/*", "headers": { "cache-control": "public, max-age=604800" } }
+    {
+      "route": "/about",
+      "redirect": "/About",
+      "statusCode": 301
+    },
+    {
+      "route": "/About/Index",
+      "redirect": "/About",
+      "statusCode": 301
+    },
+    {
+      "route": "/therapy",
+      "redirect": "/Therapy",
+      "statusCode": 301
+    },
+    {
+      "route": "/Therapy/Index",
+      "redirect": "/Therapy",
+      "statusCode": 301
+    },
+    {
+      "route": "/supervision",
+      "redirect": "/Supervision",
+      "statusCode": 301
+    },
+    {
+      "route": "/Supervision/Index",
+      "redirect": "/Supervision",
+      "statusCode": 301
+    },
+    {
+      "route": "/teaching",
+      "redirect": "/Teaching",
+      "statusCode": 301
+    },
+    {
+      "route": "/Teaching/Index",
+      "redirect": "/Teaching",
+      "statusCode": 301
+    },
+    {
+      "route": "/organization",
+      "redirect": "/Organization",
+      "statusCode": 301
+    },
+    {
+      "route": "/Organization/Index",
+      "redirect": "/Organization",
+      "statusCode": 301
+    },
+    {
+      "route": "/prices",
+      "redirect": "/Prices",
+      "statusCode": 301
+    },
+    {
+      "route": "/Prices/Index",
+      "redirect": "/Prices",
+      "statusCode": 301
+    },
+    {
+      "route": "/contact",
+      "redirect": "/Contact",
+      "statusCode": 301
+    },
+    {
+      "route": "/Contact/Index",
+      "redirect": "/Contact",
+      "statusCode": 301
+    },
+    {
+      "route": "/privacy",
+      "redirect": "/Privacy",
+      "statusCode": 301
+    },
+    {
+      "route": "/Privacy/Index",
+      "redirect": "/Privacy",
+      "statusCode": 301
+    },
+    {
+      "route": "/theory/systemiskognarrativ",
+      "redirect": "/Theory/SystemiskOgNarrativ",
+      "statusCode": 301
+    },
+    {
+      "route": "/Home",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/Home/Index",
+      "redirect": "/",
+      "statusCode": 301
+    },
+    {
+      "route": "/lib/*",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/css/*",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/js/*",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    },
+    {
+      "route": "/images/*",
+      "headers": {
+        "cache-control": "public, max-age=604800"
+      }
+    }
   ],
   "responseOverrides": {
-    "404": { "rewrite": "/404.html" }
+    "404": {
+      "rewrite": "/404.html"
+    }
   },
   "globalHeaders": {
     "Strict-Transport-Security": "max-age=31536000",
