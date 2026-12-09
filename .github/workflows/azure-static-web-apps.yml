@@ -39,12 +39,6 @@ jobs:
       - name: Export static site
         run: deploy/export-static.sh "${{ env.OUTPUT_DIR }}"
 
-      - name: Upload static site
-        uses: actions/upload-artifact@v5
-        with:
-          name: static-site
-          path: ${{ env.OUTPUT_DIR }}
-
       - name: Deploy to Azure Static Web Apps
         # Skipped until the deployment token secret has been added to the repository
         if: env.SWA_TOKEN != ''
