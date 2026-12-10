@@ -106,10 +106,9 @@
       ]
     }
     </!script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="renderbody">
+<body>
     @* Add snow in december *@
     @if (DateTime.UtcNow.Month == 12)
 	{
@@ -159,80 +158,72 @@
         </div>
     </div>
 	}
-    <header>
-        <nav id="BackToTop" class="navbar navbar-light border-bottom-0">
-            <div class="container justify-content-center">
-                <a class="navbar-brand text-center thumbnail" asp-area="" asp-controller="Home" asp-action="Index">
-                    <div class="header_container">
-                        <div class="layout_header">
-                            <p>
-                                Jens Ankersen
-                            </p>
-                        </div>
-                        <div class="organization_logo">
-                            <img title="Medlem af Dansk Psykoterapeutforening" alt="Dansk Psykoterapeutforening logo" style="height:100px;" src="~/images/dpf_logo.png" />
-                        </div>
-                    </div>
-                    <p class="layout_subheader">
-                        Samtaler, Supervision, Undervisning, Organisationsudvikling i et systemisk og narrativt perspektiv
-                    </p>
-                </a>
-            </div>
-        </nav>
-        <nav class="border-top navbar navbar-expand-sm navbar-toggleable-sm navbar-light">
-            <div class="container">
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse line">
-                    <ul class="navbar-nav flex-grow-1 justify-content-sm-around">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Therapy" asp-action="Index">Terapi</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Organization" asp-action="Index">Organisationsudvikling</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Supervision" asp-action="Index">Supervision</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Teaching" asp-action="Index">Undervisning</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="About" asp-action="Index">Om Mig</a>
-                            <div class="dropdown-content">
-                                <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Theory" asp-action="SystemiskOgNarrativ">Systemisk narrativ tilgang</a>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Contact" asp-action="Index">Kontakt</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark thumbnail" asp-area="" asp-controller="Prices" asp-action="Index">Priser</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <img alt="" class="layout_img" src="@Url.Content("~/images/frontpage-edit.jpg")" />
+    <a class="skip-link" href="#main">Spring til indhold</a>
+    <header class="site-header" id="BackToTop">
+        <div class="wrap header-inner">
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <img class="brand-logo" src="~/images/dpf_logo.png" alt="Dansk Psykoterapeutforening logo" title="Medlem af Dansk Psykoterapeutforening" />
+                <span class="brand-text">
+                    <span class="brand-name">Jens Ankersen</span>
+                    <span class="brand-tag">Psykoterapeut MPF &middot; Odense</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle-bars" aria-hidden="true"></span>
+                <span class="nav-toggle-label">Menu</span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Hovedmenu">
+                <ul>
+                    <li><a asp-area="" asp-controller="Therapy" asp-action="Index">Terapi</a></li>
+                    <li><a asp-area="" asp-controller="Supervision" asp-action="Index">Supervision</a></li>
+                    <li><a asp-area="" asp-controller="Organization" asp-action="Index">Organisationsudvikling</a></li>
+                    <li><a asp-area="" asp-controller="Teaching" asp-action="Index">Undervisning</a></li>
+                    <li class="has-sub">
+                        <a asp-area="" asp-controller="About" asp-action="Index">Om mig</a>
+                        <ul class="sub">
+                            <li><a asp-area="" asp-controller="Theory" asp-action="SystemiskOgNarrativ">Systemisk narrativ tilgang</a></li>
+                        </ul>
+                    </li>
+                    <li><a asp-area="" asp-controller="Prices" asp-action="Index">Priser</a></li>
+                    <li><a class="nav-cta" asp-area="" asp-controller="Contact" asp-action="Index">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+    <div class="wrap">
+        <img class="banner" alt="" src="@Url.Content("~/images/frontpage-edit.jpg")" />
     </div>
-    <footer class="border-top footer text-muted text-center">
-        <div class="text-center bottom-nav">
-            <a class="thumbnail" asp-area="" asp-controller="Contact" asp-action="Index">Kontakt mig</a> -
-            <a class="thumbnail" asp-area="" asp-controller="Prices" asp-action="Index">Priser & Honorar</a> -
-            <a class="thumbnail" asp-area="" asp-controller="Privacy" asp-action="Index">Privatlivspolitik</a><br />
-            &copy; @DateTime.Now.Year -
-            Jens Ankersen
+    <main id="main" role="main">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <div class="footer-col">
+                <p class="footer-name">Jens Ankersen</p>
+                <p>Samtaler, supervision, undervisning og organisationsudvikling i et systemisk og narrativt perspektiv.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Kontakt</p>
+                <p>
+                    <a href="tel:+4560185111">+45 60 18 51 11</a><br />
+                    <a href="mailto:jank61@hotmail.com">jank61@hotmail.com</a><br />
+                    Vinkældervej 12, 5000 Odense C
+                </p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-head">Genveje</p>
+                <p>
+                    <a asp-area="" asp-controller="Prices" asp-action="Index">Priser &amp; honorar</a><br />
+                    <a asp-area="" asp-controller="About" asp-action="Index">Om mig</a><br />
+                    <a asp-area="" asp-controller="Privacy" asp-action="Index">Privatlivspolitik</a>
+                </p>
+            </div>
+        </div>
+        <div class="wrap footer-bottom">
+            <span>&copy; @DateTime.Now.Year Jens Ankersen</span>
+            <span class="footer-dpf"><img src="~/images/dpf_logo.png" alt="" /> Medlem af Dansk Psykoterapeutforening</span>
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @RenderSection("Scripts", required: false)
 </body>
