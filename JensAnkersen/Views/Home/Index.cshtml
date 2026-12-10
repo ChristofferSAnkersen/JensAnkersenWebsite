@@ -1,6 +1,7 @@
 ﻿@model ControllerName
 @{
     ViewData["Title"] = "Home Page";
+    ViewData["FullTitle"] = "Jens Ankersen | Psykoterapeut MPF i Odense - terapi, supervision og organisationsudvikling";
     string controllerstring = "";
     if (!String.IsNullOrWhiteSpace(Model.ControllerString))
     {
@@ -9,72 +10,77 @@
 }
 
 <div class="text-center">
-    <h1 class="display-3" style="padding-bottom:0px;">Jeg tilbyder nedenstående</h1>
+    <h1 class="display-3" style="padding-bottom:0px;">Psykoterapeut og konsulent i Odense</h1>
+    <p class="page_subheader" style="padding-bottom:0px;">
+        Jeg er eksamineret systemisk og narrativ psykoterapeut MPF og uddannet socialrådgiver med mange års erfaring fra psykiatrien på Fyn.
+        Jeg tilbyder terapi til enkeltpersoner, par og familier, supervision til medarbejdere og ledere, organisationsudvikling og undervisning.
+    </p>
+    <h2 class="display-3" style="padding-bottom:0px;">Jeg tilbyder nedenstående</h2>
 </div>
 <div class="container">
     <div class="row">
         <div class="wrapper_box col-md-4">
             <div class="headline">
-                <button class="subjectbox" id="therapybutton" onclick="window.location='Therapy/Index'">
+                <a class="subjectbox" id="therapybutton" href="/Therapy">
                     <p class="image-header">
                         Terapi samtaler
                     </p>
-                </button>
+                </a>
             </div>
             <div class="popup thumbnail">
-                <button class="subjectbox" id="therapybutton" onclick="window.location='Therapy/Index'">
+                <a class="subjectbox" id="therapybutton" href="/Therapy">
                     <p class="image-subheader medium">
                         <b>Terapi samtaler</b> til enkeltpersoner, til par og til familier. Der er åben for nye henvendelser.
                     </p>
-                </button>
+                </a>
             </div>
         </div>
         <div class="wrapper_box col-md-4">
             <div class="headline">
-                <button class="subjectbox" id="supervisionbutton" onclick="window.location='Supervision/Index'">
+                <a class="subjectbox" id="supervisionbutton" href="/Supervision">
                     <p class="image-header">
                         Supervision
                     </p>
-                </button>
+                </a>
             </div>
             <div class="popup">
-                <button class="subjectbox" id="supervisionbutton" onclick="window.location='Supervision/Index'">
+                <a class="subjectbox" id="supervisionbutton" href="/Supervision">
                     <p class="image-subheader large">
                         <b>Supervision</b> til medarbejdere og ledere i grupper eller individuelt.
                     </p>
-                </button>
+                </a>
             </div>
         </div>
         <div class="wrapper_box col-md-4">
             <div class="headline">
-                <button class="subjectbox" id="organizationbutton" onclick="window.location='Organization/Index'">
+                <a class="subjectbox" id="organizationbutton" href="/Organization">
                     <p class="image-header">
                         Organisations-<br />udvikling
                     </p>
-                </button>
+                </a>
             </div>
             <div class="popup">
-                <button class="subjectbox" id="organizationbutton" onclick="window.location='Organization/Index'">
+                <a class="subjectbox" id="organizationbutton" href="/Organization">
                     <p class="image-subheader">
                         <b>Organisations-<br />udvikling</b> i form af personaletræning, facilitere organisationer i forandring, konflikthåndtering.
                     </p>
-                </button>
+                </a>
             </div>
         </div>
         <div class="wrapper_box col-md-4">
             <div class="headline">
-                <button class="subjectbox" id="teachingbutton" onclick="window.location='Teaching/Index'">
+                <a class="subjectbox" id="teachingbutton" href="/Teaching">
                     <p class="image-header">
                         Undervisning
                     </p>
-                </button>
+                </a>
             </div>
             <div class="popup">
-                <button class="subjectbox" id="teachingbutton" onclick="window.location='Teaching/Index'">
+                <a class="subjectbox" id="teachingbutton" href="/Teaching">
                     <p class="image-subheader medium">
                         <b>Uddannelsesforløb og undervisning</b>, kurser, foredrag og temadage.
                     </p>
-                </button>
+                </a>
             </div>
         </div>
     </div>
