@@ -6,68 +6,81 @@
     string controllerstring = Model.ControllerString;
 }
 
-<div class="text-center">
-    <h1 class="display-3">Terapi til enkeltpersoner, til par, til familier og deres netværk</h1>
-</div>
-<div>
-    <div class="flex_box_wrapper page_text">
-        <div class="flex_box_left">
-            <p>
-                <a class="display-4">
-                    @ViewData["Title"]
-                </a><br /><br />
+<section class="wrap page-head">
+    <p class="eyebrow">Samtaler</p>
+    <h1>Terapi til enkeltpersoner, par, familier og deres netværk</h1>
+</section>
 
-                Vores moderne tilværelse er kompleks og fuld af krav og forventninger. <br />
-                Alle mennesker oplever perioder med udfordringer og vanskeligheder. Det meste af det klares ved egen indsats eller ved hjælp og støtte fra familie, gode venner eller nære kolleger.<br />
-                Men nogen gange er det bare ikke nok. Man kan opleve frustration, forvirring, ulykkelighed, vrede, tomhed, depression og man føler sig kørt fast og ikke ved, hvordan man skal komme videre. Så er det en god ide at søge terapi/samtalebehandling.<br /><br />
+<div class="wrap page-grid">
+    <article class="prose">
+        <p class="lead">
+            Vores moderne tilværelse er kompleks og fuld af krav og forventninger.
+            Alle mennesker oplever perioder med udfordringer og vanskeligheder.
+        </p>
+        <p>
+            Det meste klares ved egen indsats eller med hjælp og støtte fra familie, gode venner eller nære kolleger.
+            Men nogle gange er det bare ikke nok. Man kan opleve frustration, forvirring, ulykkelighed, vrede, tomhed eller depression,
+            og man føler sig kørt fast og ved ikke, hvordan man skal komme videre. Så er det en god idé at søge terapi.
+        </p>
 
-                Jeg tilbyder terapeutiske samtaler ud fra en <b>systemisk og narrativ tilgang</b>. Det betyder i korte træk at jeg vil sætte spot på <b>muligheder, på håb og ønsker for fremtiden</b>. Væsentligt i denne tilgang er, at alle mennesker hele tiden danner deres helt eget billede af virkeligheden.<br />
-                Jeg vil derfor altid anerkende den enkeltes oplevelser og den enkeltes historie og hidtidige indsatser i forhold til problemerne.<br />
-                Samtalerne vil hovedsageligt have fokus på nutid og fremtid, men også betydningsfulde erfaringer fra fortid inddrages.<br /><br />
+        <h2>Min tilgang</h2>
+        <p>
+            Jeg tilbyder terapeutiske samtaler ud fra en <a asp-controller="Theory" asp-action="SystemiskOgNarrativ">systemisk og narrativ tilgang</a>.
+            Det betyder i korte træk, at jeg sætter spot på <strong>muligheder, håb og ønsker for fremtiden</strong>.
+            Væsentligt i denne tilgang er, at alle mennesker hele tiden danner deres helt eget billede af virkeligheden.
+            Jeg vil derfor altid anerkende den enkeltes oplevelser, historie og hidtidige indsatser i forhold til problemerne.
+        </p>
+        <p>
+            Samtalerne har hovedsageligt fokus på nutid og fremtid, men også betydningsfulde erfaringer fra fortiden inddrages.
+        </p>
+        <p>
+            Min opgave er at lytte og stille dig spørgsmål, som sætter dig i retning af at opdage usete vinkler.
+            Gennem samtalen vil problemet, der er baggrunden for henvendelsen, forhåbentlig blive mindre og måske helt forsvinde,
+            ved at nye forståelser udvikles og nye idéer til handlinger opstår, eller at tidligere mestringsstrategier genopdages.
+        </p>
 
-                Min opgave er at lytte og stille dig spørgsmål som sætter dig i retning af at opdage usete vinkler.
-                Gennem samtalen vil det problem, der er baggrunden for henvendelsen, forhåbentlig blive mindre, og måske helt forsvinde ved at nye forståelser udvikles og nye idéer til handlinger opstår, eller at tidligere mestringsstrategier genopdages.
-                <br /><br />
+        <h2>Samtalerne</h2>
+        <ul class="checklist">
+            <li>Foregår på dine præmisser. Du afgør <strong>hvad</strong> der skal tales om, og hvad målet for samtalen skal være.</li>
+            <li>Bygger på en anerkendende tilgang, hvor jeg hjælper dig med at finde de ressourcer og styrker frem, som problemet måske har skygget for.</li>
+            <li>Har fokus på at bringe dig videre i livet, i den retning du ønsker.</li>
+            <li>Stræber imod, at du får skabt håb, energi og nye forståelser, og får øje på nye og mere ønskværdige handlemuligheder.</li>
+            <li>Går ud på at <strong>opdage nye muligheder og nye veje</strong>, eller at forlige sig med problemet ved at tænke, handle eller forholde sig til det på nye måder.</li>
+        </ul>
 
-                
-                •&nbsp;&nbsp;&nbsp;&nbsp;Samtalerne foregår på dine præmisser – dvs. at du afgør <b>hvad </b>der skal tales om, og hvad målet for samtalen skal være.<br /><br />
-                •&nbsp;&nbsp;&nbsp;&nbsp;Samtalerne bygger på en anerkendende tilgang, hvor jeg hjælper dig med at finde de ressourcer og styrker frem, som problemet måske har skygget for.<br /><br />
-                •&nbsp;&nbsp;&nbsp;&nbsp;Samtalerne har fokus på at bringe dig videre i livet, i den retning du ønsker.<br /><br />
-                •&nbsp;&nbsp;&nbsp;&nbsp;Samtalerne stræber imod, at du får skabt håb, energi, nye forståelser og får øje på nye og mere ønskværdige handlemuligheder i dit liv.<br /><br />
-                •&nbsp;&nbsp;&nbsp;&nbsp;Samtalerne <b>går ud på at opdage nye muligheder og nye veje </b>eller forlige sig med problemet ved andre måder at tænke/handle/forholde sig til det på.<br />
-            </p>
+        <div class="note">
+            <p><strong>Priser:</strong> Individuel samtale 750 kr. Par- og familiesamtale 1.150 kr. <a asp-controller="Prices" asp-action="Index">Se alle priser</a></p>
         </div>
-        <div class="flex_box_wrapper_column_right">
-            <div class="flex_box_right">
-                <p class="quote_headline">
-                    <b>”Jeg har lært meget om mig selv”</b>
+    </article>
+
+    <aside class="aside">
+        <figure class="testimonial">
+            <blockquote>
+                <p class="testimonial-title">Jeg har lært meget om mig selv</p>
+                <p>
+                    Tusinde tak for din hjælp – det har været meget konstruktivt og det føles som om jeg har fået værktøjer, jeg kan bruge i mine nære relationer, når/hvis det begynder at gå lidt skævt.
+                    Jeg har lært meget om mig selv. Det har hjulpet mig meget til at forstå mine følelser, mine reaktioner og det har hjulpet mig med at bede om hjælp.
                 </p>
-                <p class="quote" title="statement">
-                    ”Tusinde tak for din hjælp – det har været meget konstruktivt og det føles som om jeg har fået værktøjer, jeg kan bruge i mine nære relationer, når/hvis det begynder at gå lidt skævt.
-                    Jeg har lært meget om mig selv. Det har hjulpet mig meget til at forstå mine følelser, mine reaktioner og det har hjulpet mig med at bede om hjælp”.
+            </blockquote>
+            <figcaption>Katja Helmich Fraser, 6 samtaler</figcaption>
+        </figure>
+        <figure class="testimonial">
+            <blockquote>
+                <p class="testimonial-title">Vores bedste tid sammen</p>
+                <p>
+                    Fik anbefalet Jens af en bekendt. Vi gik til parterapi i lidt over et år, og det var uvurderligt.
+                    Min kæreste og jeg havde på det tidspunkt været sammen i 9 år, og var kommet i en hårdknude gennem længere tid.
+                    Vi var rimelig sikker på, at det var vores kommunikation, den var gal med, men under sessionerne fandt vi ud af, at vi havde langt dybereliggende problematikker, vi skulle arbejde med.
+                    Perioden, vi gik til terapi og den efterfølgende tid, var vores bedste tid sammen. Vores varmeste anbefalinger til Jens!
                 </p>
-                <p class="quote_said_by" title="said_by">
-                    - Katja Helmich Fraser, 6 samtaler.<br />
-                </p>
-            </div>
-            <div class="flex_box_right">
-                <p class="quote_headline">
-                    <b>”…vores bedste tid sammen. Vores varmeste anbefalinger til Jens!”</b>
-                </p>
-                <p class="quote" title="statement">
-                    ”Fik anbefalet Jens af en bekendt. Vi gik til parterapi i lidt over et år, og det var uvurderligt. 
-                    Min kæreste og jeg havde på det tidspunkt været sammen i 9 år, og var kommet i en hårdknude gennem længere tid. 
-                    Vi var rimelig sikker på, at det var vores kommunikation, den var gal med, men under sessionerne fandt vi ud af, at vi havde langt dybereliggende problematikker, vi skulle arbejde med. 
-                    Perioden, vi gik til terapi og den efterfølgende tid, var vores bedste tid sammen. Vores varmeste anbefalinger til Jens!”.
-                </p>
-                <p class="quote_said_by" title="said_by">
-                    - Sugi Thiruchelvam.<br />
-                </p>
-            </div>
+            </blockquote>
+            <figcaption>Sugi Thiruchelvam</figcaption>
+        </figure>
+        <div class="contact-card">
+            <p class="contact-card-title">Klar til en første samtale?</p>
+            <p>Ring eller skriv helt uforpligtende.</p>
+            <a class="btn btn-solid block" href="tel:+4560185111">Ring 60 18 51 11</a>
+            <a class="btn btn-ghost block" href="mailto:jank61@hotmail.com?subject=Forespørgsel%20på%20terapi">Send en mail</a>
         </div>
-    </div>
-</div>
-<div class="text-center bottom-nav">
-    <a class="thumbnail" asp-area="" asp-controller="@controllerstring" asp-action="Index" asp-fragment="BackToTop">Tilbage til toppen</a> |
-    <a class="thumbnail" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="BackToTop">Tilbage til forsiden</a>
+    </aside>
 </div>
