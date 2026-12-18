@@ -168,7 +168,7 @@ a:hover { text-decoration-color: currentColor; }
 .note { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
 .note p { margin: 0; }
 
-.aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }
+.aside { display: flex; flex-direction: column; gap: 20px; }
 
 .testimonial { margin: 0; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: relative; }
 .testimonial::before { content: "\201D"; position: absolute; top: 2px; right: 18px; font-size: 4.5rem; line-height: 1; color: var(--green); opacity: .55; font-family: Georgia, serif; }
@@ -262,13 +262,12 @@ main > .text-center:first-child, main > div > .text-center:first-child { max-wid
 @media (max-width: 1000px) {
     .cards { grid-template-columns: repeat(2, 1fr); }
     .page-grid { grid-template-columns: 1fr; gap: 40px; }
-    .aside { position: static; }
     .contact-grid { grid-template-columns: 1fr; }
     .contact-grid .portrait { max-width: 320px; }
     .price-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
     .nav-toggle { display: inline-flex; }
     .site-nav {
         display: none; position: absolute; left: 0; right: 0; top: 100%;
@@ -279,6 +278,9 @@ main > .text-center:first-child, main > div > .text-center:first-child { max-wid
     .site-nav a { padding: 12px 14px; border-radius: 10px; }
     .site-nav a.nav-cta { margin: 8px 0 0; text-align: center; }
     .has-sub .sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; background: none; padding: 0 0 0 14px; min-width: 0; }
+}
+
+@media (max-width: 860px) {
     .flex_box_wrapper { flex-direction: column; }
     .footer-inner { grid-template-columns: 1fr; gap: 16px; }
     .footer-bottom { flex-direction: column; align-items: flex-start; }
