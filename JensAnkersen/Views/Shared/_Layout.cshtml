@@ -1,9 +1,111 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+@{
+    const string siteUrl = "https://www.jensankersen.dk";
+    const string siteName = "Jens Ankersen";
+    const string defaultDescription = "Jens Ankersen, psykoterapeut MPF i Odense. Terapi for enkeltpersoner, par og familier, supervision, organisationsudvikling og undervisning i et systemisk og narrativt perspektiv.";
+    string pageTitle = ViewData["Title"] as string;
+    string fullTitle = ViewData["FullTitle"] as string
+        ?? (string.IsNullOrWhiteSpace(pageTitle) ? "Jens Ankersen - Psykoterapeut MPF i Odense" : pageTitle + " | Jens Ankersen, psykoterapeut i Odense");
+    string description = ViewData["Description"] as string ?? defaultDescription;
+    string path = Context.Request.Path.Value ?? "/";
+    if (path.EndsWith("/Index")) { path = path.Substring(0, path.Length - "/Index".Length); }
+    if (path == "/Home" || path == "") { path = "/"; }
+    string canonicalUrl = siteUrl + path;
+    string imageUrl = siteUrl + "/images/JensAnkersenHvemErJeg.png";
+    bool noIndex = ViewData["NoIndex"] as bool? ?? false;
+}
+<html lang="da">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jens Ankersen - Psykoterapeut i Odense</title>
+    <title>@fullTitle</title>
+    <meta name="description" content="@description" />
+    @if (noIndex)
+    {
+    <meta name="robots" content="noindex" />
+    }
+    else
+    {
+    <link rel="canonical" href="@canonicalUrl" />
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:site_name" content="@siteName" />
+    <meta property="og:title" content="@fullTitle" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:image" content="@imageUrl" />
+    <meta name="twitter:card" content="summary" />
+    <!script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@graph": [
+        {
+          "@@type": "Person",
+          "@@id": "https://www.jensankersen.dk/#jens",
+          "name": "Jens Ankersen",
+          "jobTitle": "Psykoterapeut MPF, systemisk og narrativ konsulent",
+          "description": "Eksamineret systemisk og narrativ psykoterapeut og uddannet socialrådgiver med mange års erfaring fra den fynske psykiatri.",
+          "url": "https://www.jensankersen.dk/About",
+          "image": "https://www.jensankersen.dk/images/JensAnkersenHvemErJeg.png",
+          "telephone": "+4560185111",
+          "email": "mailto:jank61@hotmail.com",
+          "worksFor": { "@@id": "https://www.jensankersen.dk/#praksis" },
+          "memberOf": {
+            "@@type": "Organization",
+            "name": "Dansk Psykoterapeutforening",
+            "url": "https://psykoterapeutforeningen.dk"
+          },
+          "hasCredential": [
+            { "@@type": "EducationalOccupationalCredential", "name": "Psykoterapeut MPF (systemisk og narrativ)" },
+            { "@@type": "EducationalOccupationalCredential", "name": "Certificeret systemisk og narrativ konsulent, DISPUK" },
+            { "@@type": "EducationalOccupationalCredential", "name": "Socialrådgiver, Den Sociale Højskole Odense" }
+          ],
+          "knowsAbout": [
+            "Psykoterapi", "Parterapi", "Familieterapi", "Systemisk terapi", "Narrativ terapi",
+            "Supervision", "Ledersupervision", "Organisationsudvikling", "Konflikthåndtering",
+            "Personaletræning", "Socialpsykiatri", "Rehabilitering", "Misbrug", "Personlighedsforstyrrelser"
+          ]
+        },
+        {
+          "@@type": "ProfessionalService",
+          "@@id": "https://www.jensankersen.dk/#praksis",
+          "name": "Jens Ankersen - Psykoterapeut og konsulent",
+          "description": "Psykoterapeut MPF i Odense. Terapi for enkeltpersoner, par og familier, supervision, organisationsudvikling og undervisning i et systemisk og narrativt perspektiv.",
+          "url": "https://www.jensankersen.dk/",
+          "image": "https://www.jensankersen.dk/images/frontpage-edit.jpg",
+          "logo": "https://www.jensankersen.dk/images/dpf_logo.png",
+          "telephone": "+4560185111",
+          "email": "mailto:jank61@hotmail.com",
+          "priceRange": "750-1600 kr.",
+          "founder": { "@@id": "https://www.jensankersen.dk/#jens" },
+          "address": {
+            "@@type": "PostalAddress",
+            "streetAddress": "Vinkældervej 12",
+            "postalCode": "5000",
+            "addressLocality": "Odense C",
+            "addressRegion": "Fyn",
+            "addressCountry": "DK"
+          },
+          "areaServed": [
+            { "@@type": "City", "name": "Odense" },
+            { "@@type": "AdministrativeArea", "name": "Fyn" },
+            { "@@type": "Country", "name": "Danmark" }
+          ],
+          "hasOfferCatalog": {
+            "@@type": "OfferCatalog",
+            "name": "Ydelser",
+            "itemListElement": [
+              { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Terapi for enkeltpersoner, par og familier", "url": "https://www.jensankersen.dk/Therapy" } },
+              { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Supervision af medarbejdere og ledere", "url": "https://www.jensankersen.dk/Supervision" } },
+              { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Organisationsudvikling, personaletræning og konflikthåndtering", "url": "https://www.jensankersen.dk/Organization" } },
+              { "@@type": "Offer", "itemOffered": { "@@type": "Service", "name": "Undervisning, kurser, temadage og foredrag", "url": "https://www.jensankersen.dk/Teaching" } }
+            ]
+          }
+        }
+      ]
+    }
+    </!script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
@@ -68,7 +170,7 @@
                             </p>
                         </div>
                         <div class="organization_logo">
-                            <img title="logo" style="height:100px;" src="~/images/dpf_logo.png" />
+                            <img title="Medlem af Dansk Psykoterapeutforening" alt="Dansk Psykoterapeutforening logo" style="height:100px;" src="~/images/dpf_logo.png" />
                         </div>
                     </div>
                     <p class="layout_subheader">
@@ -113,7 +215,7 @@
                 </div>
             </div>
         </nav>
-        <img title="banner" class="layout_img" src="@Url.Content("~/images/frontpage-edit.jpg")" />
+        <img alt="" class="layout_img" src="@Url.Content("~/images/frontpage-edit.jpg")" />
     </header>
     <div class="container">
         <main role="main" class="pb-3">

@@ -503,6 +503,20 @@ for details on configuring this project to bundle and minify static web assets. 
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
 
+a.subjectbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-style: outset;
+    text-decoration: none;
+}
+
+    a.subjectbox:hover, a.subjectbox:focus {
+        color: white;
+        text-decoration: none;
+    }
+
 #therapybutton {
     background-image: url("/images/terapi.jpg");
 }

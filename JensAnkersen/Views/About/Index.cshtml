@@ -1,6 +1,8 @@
 ﻿@model ControllerName
 @{
     ViewData["Title"] = "Om mig";
+    ViewData["FullTitle"] = "Om Jens Ankersen - systemisk og narrativ psykoterapeut MPF";
+    ViewData["Description"] = "Jens Ankersen er eksamineret systemisk og narrativ psykoterapeut MPF og uddannet socialrådgiver med mange års erfaring fra psykiatrien på Fyn. Selvstændig konsulent siden 2012.";
 
     string controllerstring = "";
     if (!String.IsNullOrWhiteSpace(Model.ControllerString))
@@ -12,7 +14,7 @@
 <div class="text-center">
     <h1 class="display-3">Om mig</h1>
 </div>
-<body>
+<div>
 
     <div class="flex_box_wrapper_column_full page_text">
         <div class="flex_box_full">
@@ -75,7 +77,7 @@
             </p>
         </div>
     </div>
-</body>
+</div>
 <div class="text-center bottom-nav">
     <a class="thumbnail" asp-area="" asp-controller="@controllerstring" asp-action="Index" asp-fragment="BackToTop">Tilbage til toppen</a> |
     <a class="thumbnail" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="BackToTop">Tilbage til forsiden</a>

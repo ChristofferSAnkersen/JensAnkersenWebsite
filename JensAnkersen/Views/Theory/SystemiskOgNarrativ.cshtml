@@ -1,6 +1,8 @@
 ﻿@model ControllerName
 @{
     ViewData["Title"] = "Det systemiske og narrative - Den korte udgave";
+    ViewData["FullTitle"] = "Systemisk og narrativ tilgang - kort fortalt | Jens Ankersen, psykoterapeut i Odense";
+    ViewData["Description"] = "En kort introduktion til den systemiske og narrative tilgang, som Jens Ankersen arbejder ud fra i terapi, supervision, undervisning og organisationsudvikling.";
 
     string controllerstring = "";
     if (!String.IsNullOrWhiteSpace(Model.ControllerString))
@@ -12,7 +14,7 @@
 <div class="text-center">
     <h1 class="display-3">@ViewData["Title"]</h1>
 </div>
-<body>
+<div>
 
     <div class="flex_box_wrapper_column_full page_text">
         <div class="flex_box_full">
@@ -20,8 +22,10 @@
                 <b class="display-4">
                     Det systemiske<br /><br />
                 </b>
-
-                
+                I et systemisk perspektiv ser jeg mennesker som en del af de sammenhænge, de lever i: familien, parforholdet, netværket og arbejdspladsen.
+                Problemer opstår og forandres i relationerne mellem mennesker, ikke kun inde i den enkelte.<br /><br />
+                Derfor er jeg optaget af samspil, kommunikation og mønstre, og af hvordan de forskellige parter hver især forstår situationen.
+                Alle mennesker danner deres eget billede af virkeligheden, og når flere perspektiver kommer frem, opstår der nye muligheder for at handle.
             </p>
         </div>
         <div class="flex_box_full">
@@ -29,12 +33,20 @@
                 <b class="display-4">
                     Det narrative<br /><br />
                 </b>
-
-                
+                Den narrative tilgang bygger blandt andet på arbejdet fra Michael White og David Epston.
+                Vi skaber mening i vores liv gennem de historier, vi fortæller om os selv og hinanden.
+                Nogle gange bliver en problemhistorie så dominerende, at den skygger for alt det, der også er sandt om os: vores værdier, evner og det, vi allerede har gjort for at klare os.<br /><br />
+                I den narrative samtale skiller vi personen fra problemet (eksternalisering): <i>"Det er ikke personen, der er problemet - problemet er problemet."</i>
+                Sammen leder vi efter de oversete fortællinger og ressourcer og arbejder hen imod en ny og mere ønskværdig historie (genforfattende samtale).<br /><br />
+                Jeg bruger den systemiske og narrative tilgang i
+                <a asp-controller="Therapy" asp-action="Index">terapi</a>,
+                <a asp-controller="Supervision" asp-action="Index">supervision</a>,
+                <a asp-controller="Organization" asp-action="Index">organisationsudvikling</a> og
+                <a asp-controller="Teaching" asp-action="Index">undervisning</a>.
             </p>
         </div>
     </div>
-</body>
+</div>
 <div class="text-center bottom-nav">
     <a class="thumbnail" asp-area="" asp-controller="@controllerstring" asp-action="SystemiskOgNarrativ" asp-fragment="BackToTop">Tilbage til toppen</a> |
     <a class="thumbnail" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="BackToTop">Tilbage til forsiden</a>

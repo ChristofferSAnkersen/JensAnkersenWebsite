@@ -1,13 +1,15 @@
 ﻿@model ControllerName
 @{
     ViewData["Title"] = "Samtaler";
+    ViewData["FullTitle"] = "Terapi, parterapi og familieterapi i Odense | Jens Ankersen, psykoterapeut i Odense";
+    ViewData["Description"] = "Terapeutiske samtaler i Odense for enkeltpersoner, par og familier. Systemisk og narrativ terapi med fokus på dine ressourcer, håb og nye handlemuligheder. Åben for nye henvendelser.";
     string controllerstring = Model.ControllerString;
 }
 
 <div class="text-center">
     <h1 class="display-3">Terapi til enkeltpersoner, til par, til familier og deres netværk</h1>
 </div>
-<body>
+<div>
     <div class="flex_box_wrapper page_text">
         <div class="flex_box_left">
             <p>
@@ -64,7 +66,7 @@
             </div>
         </div>
     </div>
-</body>
+</div>
 <div class="text-center bottom-nav">
     <a class="thumbnail" asp-area="" asp-controller="@controllerstring" asp-action="Index" asp-fragment="BackToTop">Tilbage til toppen</a> |
     <a class="thumbnail" asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="BackToTop">Tilbage til forsiden</a>
