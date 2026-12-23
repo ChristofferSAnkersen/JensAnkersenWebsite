@@ -1,10 +1,14 @@
-@{
+﻿@{
     ViewData["Title"] = "Siden findes ikke";
     ViewData["NoIndex"] = true;
 }
 
-<div class="text-center">
-    <h1 class="display-3">Siden findes ikke</h1>
-    <p>Siden du leder efter, er flyttet eller findes ikke længere.</p>
-    <p><a class="thumbnail" asp-area="" asp-controller="Home" asp-action="Index">Gå til forsiden</a></p>
-</div>
+<section class="wrap page-head section">
+    <p class="eyebrow">404</p>
+    <h1>Siden findes ikke</h1>
+    <p class="lead">Siden du leder efter, er flyttet eller findes ikke længere.</p>
+    <div class="actions">
+        <a class="btn btn-solid" asp-area="" asp-controller="Home" asp-action="Index">Gå til forsiden</a>
+        <a class="btn btn-ghost" asp-area="" asp-controller="Contact" asp-action="Index">Kontakt</a>
+    </div>
+</section>
